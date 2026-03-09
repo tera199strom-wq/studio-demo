@@ -7,26 +7,26 @@ import {
   Menu, 
   X, 
   Rocket, 
-  LayoutDashboard, 
-  Contact, 
-  Layers, 
-  Calendar, 
-  BarChart3, 
-  FileText 
+  Info, 
+  Lightbulb, 
+  ShieldCheck, 
+  Image as ImageIcon, 
+  Users, 
+  MessageSquare 
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { name: 'Dashboard', icon: LayoutDashboard, href: '#' },
-  { name: 'Address Book', icon: Contact, href: '#' },
-  { name: 'Components', icon: Layers, href: '#' },
-  { name: 'Calendar', icon: Calendar, href: '#' },
-  { name: 'Charts', icon: BarChart3, href: '#' },
-  { name: 'Documents', icon: FileText, href: '#' },
+  { name: 'About Us', icon: Info, href: '#about' },
+  { name: 'Motivasi', icon: Lightbulb, href: '#motivation' },
+  { name: 'Legalitas', icon: ShieldCheck, href: '#legality' },
+  { name: 'Gallery', icon: ImageIcon, href: '#gallery' },
+  { name: 'Direksi', icon: Users, href: '#directors' },
+  { name: 'AI Writer', icon: MessageSquare, href: '#insights' },
 ];
 
 export function Navbar() {
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectorStyle, setSelectorStyle] = useState({});
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -61,16 +61,13 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:block relative" id="navbarSupportedContent">
+        <div className="hidden lg:block relative">
           <ul className="flex items-center m-0 p-0 list-none">
-            {/* Animated Selector */}
             <div 
-              className="hori-selector absolute bg-white transition-all duration-500 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] mt-[10px] rounded-t-[15px]"
+              className="hori-selector absolute bg-white transition-all duration-500 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] mt-[10px] rounded-t-[15px] z-0"
               style={selectorStyle}
             >
-              {/* Left Curve Mask */}
               <div className="absolute w-[25px] h-[25px] bg-white -left-[25px] bottom-0 before:content-[''] before:absolute before:w-[50px] before:h-[50px] before:rounded-full before:bg-primary before:bottom-0 before:-left-[25px]" />
-              {/* Right Curve Mask */}
               <div className="absolute w-[25px] h-[25px] bg-white -right-[25px] bottom-0 before:content-[''] before:absolute before:w-[50px] before:h-[50px] before:rounded-full before:bg-primary before:bottom-0 before:-right-[25px]" />
             </div>
 
@@ -78,7 +75,7 @@ export function Navbar() {
               <li 
                 key={item.name} 
                 ref={el => { itemRefs.current[idx] = el; }}
-                className={cn("relative", activeIndex === idx && "active")}
+                className="relative"
               >
                 <Link
                   href={item.href}
@@ -112,28 +109,26 @@ export function Navbar() {
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         )}
       >
-        <div className="relative">
-          <ul className="flex flex-col gap-2">
-            {navItems.map((item, idx) => (
-              <li key={item.name} className="w-full">
-                <Link
-                  href={item.href}
-                  onClick={() => {
-                    setActiveIndex(idx);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={cn(
-                    "flex items-center gap-4 p-4 rounded-xl text-lg font-medium transition-colors",
-                    activeIndex === idx ? "bg-white text-primary" : "text-white/70 hover:bg-white/10"
-                  )}
-                >
-                  <item.icon size={24} />
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="flex flex-col gap-2">
+          {navItems.map((item, idx) => (
+            <li key={item.name} className="w-full">
+              <Link
+                href={item.href}
+                onClick={() => {
+                  setActiveIndex(idx);
+                  setMobileMenuOpen(false);
+                }}
+                className={cn(
+                  "flex items-center gap-4 p-4 rounded-xl text-lg font-medium transition-colors",
+                  activeIndex === idx ? "bg-white text-primary" : "text-white/70 hover:bg-white/10"
+                )}
+              >
+                <item.icon size={24} />
+                {item.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   );

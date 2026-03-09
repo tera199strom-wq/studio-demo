@@ -26,16 +26,76 @@
       "imageHint": "modern skyscraper"
     },
     {
-      "id": "project-residence",
-      "description": "Exclusive private residence",
-      "imageUrl": "https://picsum.photos/seed/project-2/1200/800",
-      "imageHint": "luxury residence"
+      "id": "about-office",
+      "description": "PT Global Einstein main office",
+      "imageUrl": "https://picsum.photos/seed/office-lux/1000/800",
+      "imageHint": "luxury office architecture"
     },
     {
-      "id": "project-museum",
-      "description": "Contemporary museum building",
-      "imageUrl": "https://picsum.photos/seed/project-3/1200/800",
-      "imageHint": "modern museum"
+      "id": "motivation-1",
+      "description": "Innovative engineering team",
+      "imageUrl": "https://picsum.photos/seed/mot-1/800/1000",
+      "imageHint": "engineering innovation"
+    },
+    {
+      "id": "motivation-2",
+      "description": "Futuristic city planning",
+      "imageUrl": "https://picsum.photos/seed/mot-2/800/1000",
+      "imageHint": "futuristic city"
+    },
+    {
+      "id": "legality-cert-1",
+      "description": "Business certification",
+      "imageUrl": "https://picsum.photos/seed/cert-1/600/800",
+      "imageHint": "official certificate"
+    },
+    {
+      "id": "legality-cert-2",
+      "description": "Architecture license",
+      "imageUrl": "https://picsum.photos/seed/cert-2/600/800",
+      "imageHint": "business license"
+    },
+    {
+      "id": "legality-cert-3",
+      "description": "ISO Quality standard",
+      "imageUrl": "https://picsum.photos/seed/cert-3/600/800",
+      "imageHint": "quality certificate"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Modern bridge project",
+      "imageUrl": "https://picsum.photos/seed/gal-1/800/600",
+      "imageHint": "modern bridge"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Sustainable housing",
+      "imageUrl": "https://picsum.photos/seed/gal-2/800/600",
+      "imageHint": "sustainable housing"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Public library architecture",
+      "imageUrl": "https://picsum.photos/seed/gal-3/800/600",
+      "imageHint": "library building"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Corporate headquarters",
+      "imageUrl": "https://picsum.photos/seed/gal-4/800/600",
+      "imageHint": "corporate building"
+    },
+    {
+      "id": "director-1",
+      "description": "CEO Portrait",
+      "imageUrl": "https://picsum.photos/seed/dir-1/400/500",
+      "imageHint": "business professional portrait"
+    },
+    {
+      "id": "director-2",
+      "description": "CTO Portrait",
+      "imageUrl": "https://picsum.photos/seed/dir-2/400/500",
+      "imageHint": "engineering professional portrait"
     }
   ]
 }
