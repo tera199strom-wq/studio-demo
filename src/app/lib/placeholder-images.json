@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-abstract",
+      "description": "Abstract luxury background with flowing shapes",
+      "imageUrl": "https://picsum.photos/seed/luxury-1/1920/1080",
+      "imageHint": "abstract luxury background"
+    },
+    {
+      "id": "service-architecture",
+      "description": "Modern architectural design",
+      "imageUrl": "https://picsum.photos/seed/arch-1/800/600",
+      "imageHint": "modern architecture"
+    },
+    {
+      "id": "service-interior",
+      "description": "Luxury interior design",
+      "imageUrl": "https://picsum.photos/seed/interior-1/800/600",
+      "imageHint": "luxury interior"
+    },
+    {
+      "id": "project-skyscraper",
+      "description": "Modern skyscraper glass facade",
+      "imageUrl": "https://picsum.photos/seed/project-1/1200/800",
+      "imageHint": "modern skyscraper"
+    },
+    {
+      "id": "project-residence",
+      "description": "Exclusive private residence",
+      "imageUrl": "https://picsum.photos/seed/project-2/1200/800",
+      "imageHint": "luxury residence"
+    },
+    {
+      "id": "project-museum",
+      "description": "Contemporary museum building",
+      "imageUrl": "https://picsum.photos/seed/project-3/1200/800",
+      "imageHint": "modern museum"
+    }
+  ]
+}
