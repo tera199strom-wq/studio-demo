@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -50,7 +49,7 @@ export function Hero() {
           </div>
           
           <h1 className="text-5xl lg:text-7xl font-bold leading-tight tracking-tight text-slate-900">
-            Architecting the <span className="text-primary">Future</span> of Elegance
+            The spirit of <span className="text-primary">science</span> and technology
           </h1>
           
           <p className="text-xl text-slate-600 max-w-lg leading-relaxed">
