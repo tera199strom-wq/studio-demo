@@ -11,8 +11,7 @@ import {
   Lightbulb, 
   ShieldCheck, 
   Image as ImageIcon, 
-  Users, 
-  MessageSquare 
+  Users
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -22,7 +21,6 @@ const navItems = [
   { name: 'Legalitas', icon: ShieldCheck, href: '#legality' },
   { name: 'Gallery', icon: ImageIcon, href: '#gallery' },
   { name: 'Direksi', icon: Users, href: '#directors' },
-  { name: 'AI Writer', icon: MessageSquare, href: '#insights' },
 ];
 
 export function Navbar() {
@@ -50,7 +48,6 @@ export function Navbar() {
     return () => window.removeEventListener('resize', handleResize);
   }, [activeIndex]);
 
-  // Scroll Spy Logic
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 100;
@@ -85,7 +82,6 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden lg:block relative">
           <ul className="flex items-center m-0 p-0 list-none">
             <div 
@@ -125,7 +121,6 @@ export function Navbar() {
           </ul>
         </div>
 
-        {/* Mobile Nav Toggle */}
         <button
           className="lg:hidden p-4 text-white hover:bg-white/10 transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -134,7 +129,6 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <div
         className={cn(
           "fixed inset-0 bg-primary/95 backdrop-blur-md z-40 transition-transform duration-500 lg:hidden flex flex-col pt-24 px-6 gap-4",
