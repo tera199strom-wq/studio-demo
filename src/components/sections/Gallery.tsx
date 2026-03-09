@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -5,13 +6,55 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+const galleryProjects = [
+  {
+    id: 'proj-1',
+    title: 'Strategic Design',
+    desc: 'Modern architectural design that balance functionality with breathtaking aesthetics.',
+    imgId: 'service-architecture'
+  },
+  {
+    id: 'proj-2',
+    title: 'Sustainable Systems',
+    desc: 'Luxury interior design and eco-conscious engineering ensuring harmony with nature.',
+    imgId: 'service-interior'
+  },
+  {
+    id: 'proj-3',
+    title: 'Innovative Materials',
+    desc: 'Modern skyscraper glass facade leveraging next-generation materials for durability.',
+    imgId: 'project-skyscraper'
+  },
+  {
+    id: 'proj-4',
+    title: 'Fast-Track Delivery',
+    desc: 'Corporate headquarters delivered with guaranteed excellence on a modern timeline.',
+    imgId: 'gallery-4'
+  },
+  {
+    id: 'proj-5',
+    title: 'Urban Excellence',
+    desc: 'Futuristic city planning and development for high-density living.',
+    imgId: 'motivation-2'
+  },
+  {
+    id: 'proj-6',
+    title: 'Precision Bridges',
+    desc: 'Modern bridge project showcasing the spirit of science and technology.',
+    imgId: 'gallery-1'
+  }
+];
+
 export function Gallery() {
   const [items, setItems] = useState(() => {
-    // Ambil beberapa gambar dari placeholder
-    const baseImages = PlaceHolderImages.filter(img => 
-      img.id.startsWith('gallery') || img.id.startsWith('project') || img.id.startsWith('service')
-    );
-    return baseImages.slice(0, 6);
+    return galleryProjects.map(proj => {
+      const placeholder = PlaceHolderImages.find(img => img.id === proj.imgId);
+      return {
+        ...proj,
+        imageUrl: placeholder?.imageUrl || '',
+        imageHint: placeholder?.imageHint || ''
+      };
+    });
   });
 
   const nextSlide = () => {
@@ -34,7 +77,7 @@ export function Gallery() {
 
   return (
     <section id="gallery" className="py-24 bg-white relative overflow-hidden">
-      {/* Decorative Decorations - Matching Hero Style */}
+      {/* Decorative Decorations */}
       <div className="absolute top-0 right-0 w-64 h-64 opacity-20 pointer-events-none">
         <div className="absolute top-0 right-0 w-[300px] h-10 bg-primary -rotate-45 translate-x-20 translate-y-10" />
         <div className="absolute top-10 right-0 w-[300px] h-10 bg-secondary -rotate-45 translate-x-24 translate-y-14" />
@@ -47,7 +90,7 @@ export function Gallery() {
             <h3 className="text-4xl lg:text-5xl font-bold font-headline text-slate-900">Galeri Karya</h3>
           </div>
           <p className="max-w-md text-slate-500 text-lg">
-            Eksplorasi mahakarya arsitektur yang menggabungkan presisi teknis dengan estetika biru muda yang menenangkan.
+            Mahakarya arsitektur yang menggabungkan presisi teknis dengan estetika modern.
           </p>
         </div>
 
@@ -61,10 +104,10 @@ export function Gallery() {
               >
                 <div className="gallery-content">
                   <h2 className="text-3xl lg:text-4xl font-bold font-headline mb-4 uppercase">
-                    {item.description.split(' ').slice(0, 2).join(' ')}
+                    {item.title}
                   </h2>
                   <p className="text-sm lg:text-base opacity-90 mb-6 leading-relaxed">
-                    {item.description}. Proyek prestisius yang mengedepankan fungsionalitas dan desain modern yang abadi.
+                    {item.desc}
                   </p>
                   <Button variant="outline" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary transition-all rounded-full px-6">
                     Lihat Detail <ArrowRight className="ml-2 w-4 h-4" />

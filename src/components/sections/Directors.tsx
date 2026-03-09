@@ -8,16 +8,25 @@ import { Linkedin, Mail } from 'lucide-react';
 
 const directors = [
   {
-    name: "Dr. Albert Einstein Jr.",
-    role: "Chief Executive Officer",
+    name: "LEONARDO ERNESTO, MSI",
+    role: "Direktur Utama",
+    email: "presdirglobal@yahoo.com",
     img: "director-1",
-    bio: "Visionary leader with 20+ years in futuristic urban planning."
+    bio: "Visionary leader with a passion for excellence and innovation."
   },
   {
-    name: "Ir. Elsa Globalina",
-    role: "Chief Technology Officer",
+    name: "YULIANA ERNI YUSNITA",
+    role: "Direktur",
+    email: "yuliana.erniyusnita@gmail.com",
     img: "director-2",
-    bio: "Pioneer of digital twins and AI-integrated architectural systems."
+    bio: "Dedicated professional focusing on strategic development and growth."
+  },
+  {
+    name: "EDDY SUPRIADI",
+    role: "Komisaris Utama",
+    email: "eddysupriadi52@gmail.com",
+    img: "about-office", // Using another relevant placeholder
+    bio: "Senior advisor providing strategic oversight and governance."
   }
 ];
 
@@ -33,12 +42,12 @@ export function Directors() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {directors.map((dir, idx) => {
             const img = PlaceHolderImages.find(p => p.id === dir.img);
             return (
               <div key={idx} className="group bg-slate-50 rounded-[2rem] p-8 flex flex-col items-center text-center hover:bg-primary transition-colors duration-500">
-                <div className="relative w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-white shadow-xl ring-4 ring-primary/5">
+                <div className="relative w-40 h-40 rounded-full overflow-hidden mb-6 border-4 border-white shadow-xl ring-4 ring-primary/5">
                   {img?.imageUrl && (
                     <Image
                       src={img.imageUrl}
@@ -49,16 +58,20 @@ export function Directors() {
                     />
                   )}
                 </div>
-                <h4 className="text-2xl font-bold font-headline group-hover:text-white transition-colors">{dir.name}</h4>
+                <h4 className="text-xl font-bold font-headline group-hover:text-white transition-colors min-h-[3rem] flex items-center">{dir.name}</h4>
                 <p className="text-secondary font-semibold uppercase tracking-widest text-xs mb-4">{dir.role}</p>
-                <p className="text-slate-500 group-hover:text-white/70 transition-colors mb-6">{dir.bio}</p>
-                <div className="flex gap-4">
+                <p className="text-slate-500 group-hover:text-white/70 transition-colors mb-6 text-sm">{dir.bio}</p>
+                <div className="flex gap-4 mt-auto">
                   <button className="p-3 bg-white rounded-full text-primary hover:bg-secondary hover:text-primary transition-all shadow-sm">
                     <Linkedin size={18} />
                   </button>
-                  <button className="p-3 bg-white rounded-full text-primary hover:bg-secondary hover:text-primary transition-all shadow-sm">
+                  <a 
+                    href={`mailto:${dir.email}`}
+                    className="p-3 bg-white rounded-full text-primary hover:bg-secondary hover:text-primary transition-all shadow-sm"
+                    title={dir.email}
+                  >
                     <Mail size={18} />
-                  </button>
+                  </a>
                 </div>
               </div>
             );
