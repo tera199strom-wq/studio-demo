@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -38,7 +37,7 @@ export function Directors() {
           <h2 className="text-secondary font-bold tracking-[0.2em] uppercase text-sm">Leadership</h2>
           <h3 className="text-4xl lg:text-5xl font-bold font-headline">Dewan Direksi</h3>
           <p className="text-lg text-slate-600">
-            Dipimpin oleh para pakar yang memiliki hasrat mendalam terhadap inovasi dan integritas.
+            Dipimpin oleh para pakar yang memiliki hasrat mendalam terhadap inovasi and integritas.
           </p>
         </div>
 
