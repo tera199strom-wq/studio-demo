@@ -50,11 +50,36 @@ export function Navbar() {
     return () => window.removeEventListener('resize', handleResize);
   }, [activeIndex]);
 
+  // Scroll Spy Logic
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 100;
+      
+      navItems.forEach((item, idx) => {
+        const section = document.querySelector(item.href);
+        if (section) {
+          const sectionTop = (section as HTMLElement).offsetTop;
+          const sectionHeight = (section as HTMLElement).offsetHeight;
+
+          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            setActiveIndex(idx);
+          }
+        }
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-primary shadow-lg lg:px-12 transition-all duration-300">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 p-4 text-white group">
-          <Rocket className="w-8 h-8 text-secondary" />
+          <div className="relative">
+            <Rocket className="w-8 h-8 text-secondary transition-transform group-hover:-translate-y-1 group-hover:rotate-12" />
+            <div className="absolute -inset-1 bg-white/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+          </div>
           <span className="font-headline font-bold text-xl tracking-tighter">
             GLOBAL EINSTEIN
           </span>
@@ -79,13 +104,20 @@ export function Navbar() {
               >
                 <Link
                   href={item.href}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveIndex(idx);
+                    const section = document.querySelector(item.href);
+                    if (section) {
+                      section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
                   className={cn(
                     "flex items-center gap-2 px-5 py-5 text-[15px] transition-all duration-500 relative z-10",
-                    activeIndex === idx ? "text-primary font-semibold" : "text-white/50 hover:text-white"
+                    activeIndex === idx ? "text-primary font-bold scale-110" : "text-white/50 hover:text-white"
                   )}
                 >
-                  <item.icon size={18} />
+                  <item.icon size={18} className={cn("transition-transform", activeIndex === idx && "animate-bounce")} />
                   {item.name}
                 </Link>
               </li>
@@ -95,7 +127,7 @@ export function Navbar() {
 
         {/* Mobile Nav Toggle */}
         <button
-          className="lg:hidden p-4 text-white"
+          className="lg:hidden p-4 text-white hover:bg-white/10 transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -105,7 +137,7 @@ export function Navbar() {
       {/* Mobile Menu */}
       <div
         className={cn(
-          "fixed inset-0 bg-primary z-40 transition-transform duration-500 lg:hidden flex flex-col pt-24 px-6 gap-4",
+          "fixed inset-0 bg-primary/95 backdrop-blur-md z-40 transition-transform duration-500 lg:hidden flex flex-col pt-24 px-6 gap-4",
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         )}
       >
@@ -114,13 +146,18 @@ export function Navbar() {
             <li key={item.name} className="w-full">
               <Link
                 href={item.href}
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
                   setActiveIndex(idx);
                   setMobileMenuOpen(false);
+                  const section = document.querySelector(item.href);
+                  if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                  }
                 }}
                 className={cn(
-                  "flex items-center gap-4 p-4 rounded-xl text-lg font-medium transition-colors",
-                  activeIndex === idx ? "bg-white text-primary" : "text-white/70 hover:bg-white/10"
+                  "flex items-center gap-4 p-4 rounded-xl text-lg font-medium transition-all",
+                  activeIndex === idx ? "bg-white text-primary shadow-xl scale-105" : "text-white/70 hover:bg-white/10"
                 )}
               >
                 <item.icon size={24} />
