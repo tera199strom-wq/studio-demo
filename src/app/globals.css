@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,20 +10,20 @@
     --card-foreground: 214 61% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 214 61% 15%;
-    /* Updated primary to match the requested #5161ce style */
-    --primary: 232 54% 56%;
+    /* Mengubah primary ke biru yang lebih muda sesuai permintaan */
+    --primary: 210 100% 66%;
     --primary-foreground: 210 33% 98%;
     --secondary: 48 100% 50%;
     --secondary-foreground: 214 61% 15%;
     --muted: 210 20% 90%;
     --muted-foreground: 214 20% 45%;
-    --accent: 192 70% 57%;
+    --accent: 192 100% 90%;
     --accent-foreground: 214 61% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 214 30% 90%;
     --input: 214 30% 90%;
-    --ring: 214 61% 42%;
+    --ring: 210 100% 66%;
     --radius: 0.75rem;
   }
 }
@@ -39,6 +38,97 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tight;
   }
+}
+
+/* Custom Gallery Slider Styles */
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 2rem;
+}
+
+.gallery-slider {
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-item {
+  width: 200px;
+  height: 300px;
+  list-style-type: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  background-position: center;
+  background-size: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transition: transform 0.1s, left 0.75s, top 0.75s, width 0.75s, height 0.75s, opacity 0.5s;
+}
+
+.gallery-item:nth-child(1),
+.gallery-item:nth-child(2) {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.gallery-item:nth-child(3) { left: 55%; }
+.gallery-item:nth-child(4) { left: calc(55% + 220px); }
+.gallery-item:nth-child(5) { left: calc(55% + 440px); }
+.gallery-item:nth-child(6) { left: calc(55% + 660px); opacity: 0; }
+
+.gallery-content {
+  width: min(40vw, 450px);
+  position: absolute;
+  top: 50%;
+  left: 3rem;
+  transform: translateY(-50%);
+  color: white;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.7);
+  opacity: 0;
+  display: none;
+  z-index: 10;
+}
+
+.gallery-item:nth-child(2) .gallery-content {
+  display: block;
+  animation: showGalleryContent 0.75s ease-in-out 0.3s forwards;
+}
+
+@keyframes showGalleryContent {
+  0% {
+    filter: blur(5px);
+    transform: translateY(calc(-50% + 75px));
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-50%);
+  }
+}
+
+.gallery-nav {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 1rem;
+}
+
+.gallery-btn {
+  @apply w-12 h-12 rounded-full flex items-center justify-center bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white hover:text-primary transition-all duration-300 cursor-pointer;
 }
 
 .glass-morphism {
@@ -65,4 +155,19 @@
 
 .animate-fade-in-up {
   animation: fadeInUpdate 0.8s ease-out forwards;
+}
+
+@media (max-width: 768px) {
+  .gallery-item {
+    width: 150px;
+    height: 220px;
+  }
+  .gallery-item:nth-child(3) { left: 50%; }
+  .gallery-item:nth-child(4) { left: calc(50% + 170px); }
+  .gallery-item:nth-child(5) { left: calc(50% + 340px); }
+  .gallery-item:nth-child(6) { opacity: 0; }
+  .gallery-content {
+    left: 1.5rem;
+    width: 80%;
+  }
 }
