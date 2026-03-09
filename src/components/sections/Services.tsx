@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -52,14 +51,16 @@ export function Services() {
             return (
               <Card key={idx} className="border-none shadow-none group bg-transparent">
                 <CardContent className="p-0 space-y-6">
-                  <div className="relative aspect-square rounded-2xl overflow-hidden mb-6 shadow-xl transition-transform duration-500 group-hover:scale-105">
-                    <Image
-                      src={img?.imageUrl || ''}
-                      alt={img?.description || ''}
-                      fill
-                      className="object-cover"
-                      data-ai-hint={img?.imageHint}
-                    />
+                  <div className="relative aspect-square rounded-2xl overflow-hidden mb-6 shadow-xl transition-transform duration-500 group-hover:scale-105 bg-muted">
+                    {img?.imageUrl && (
+                      <Image
+                        src={img.imageUrl}
+                        alt={img.description || service.title}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={img.imageHint}
+                      />
+                    )}
                     <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500" />
                   </div>
                   <div className="flex items-center gap-4">

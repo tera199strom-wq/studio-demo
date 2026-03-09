@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -44,15 +43,17 @@ export function Hero() {
 
         <div className="relative group perspective-1000 hidden lg:block">
           <div className="relative z-10 glass-morphism rounded-3xl p-4 overflow-hidden animate-float">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-              <Image
-                src={heroImg?.imageUrl || ''}
-                alt={heroImg?.description || ''}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                priority
-                data-ai-hint={heroImg?.imageHint}
-              />
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-muted">
+              {heroImg?.imageUrl && (
+                <Image
+                  src={heroImg.imageUrl}
+                  alt={heroImg.description || 'Luxury Architecture'}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  priority
+                  data-ai-hint={heroImg.imageHint}
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent opacity-60" />
             </div>
           </div>
