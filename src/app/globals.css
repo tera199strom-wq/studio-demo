@@ -10,7 +10,6 @@
     --card-foreground: 214 61% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 214 61% 15%;
-    /* Mengubah primary ke biru yang lebih muda sesuai permintaan */
     --primary: 210 100% 66%;
     --primary-foreground: 210 33% 98%;
     --secondary: 48 100% 50%;
@@ -123,8 +122,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
-  display: flex;
-  gap: 1rem;
+  display: flex; gap: 1rem;
 }
 
 .gallery-btn {
