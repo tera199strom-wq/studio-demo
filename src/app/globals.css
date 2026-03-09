@@ -11,9 +11,10 @@
     --card-foreground: 214 61% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 214 61% 15%;
-    --primary: 214 61% 42%;
+    /* Updated primary to match the requested #5161ce style */
+    --primary: 232 54% 56%;
     --primary-foreground: 210 33% 98%;
-    --secondary: 192 70% 57%;
+    --secondary: 48 100% 50%;
     --secondary-foreground: 214 61% 15%;
     --muted: 210 20% 90%;
     --muted-foreground: 214 20% 45%;
@@ -48,6 +49,20 @@
   @apply transition-transform duration-500 hover:-translate-y-2;
 }
 
-.hero-blur-circle {
-  @apply absolute rounded-full blur-[120px] opacity-40 animate-pulse;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeInUpdate {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUpdate 0.8s ease-out forwards;
 }

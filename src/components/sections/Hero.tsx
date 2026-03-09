@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -12,7 +13,7 @@ export function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-[#f0f4f8] pt-20">
-      {/* Decorative Elements - Replicating the image style */}
+      {/* Decorative Elements */}
       
       {/* Top Left Geometric Bars */}
       <div className="absolute top-0 left-0 w-80 h-80 z-0 opacity-90 pointer-events-none hidden md:block">
@@ -21,7 +22,7 @@ export function Hero() {
         <div className="absolute top-32 left-0 w-[400px] h-14 bg-[#33cccc] -rotate-45 -translate-x-24 translate-y-12 shadow-sm" />
       </div>
 
-      {/* Blue Wavy Abstract Shapes (Top Right and Bottom Left) */}
+      {/* Blue Wavy Abstract Shapes */}
       <div className="absolute -top-10 -right-10 w-96 h-96 z-0 opacity-40 pointer-events-none">
         <div className="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 rounded-full blur-[80px] animate-pulse" />
       </div>
@@ -29,7 +30,7 @@ export function Hero() {
         <div className="w-full h-full bg-gradient-to-tr from-cyan-400 to-blue-500 rounded-full blur-[60px]" />
       </div>
 
-      {/* Background Texture (Blurred Hero Abstract) */}
+      {/* Background Texture */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         {heroImg?.imageUrl && (
           <Image
@@ -49,11 +50,13 @@ export function Hero() {
           </div>
           
           <h1 className="text-5xl lg:text-7xl font-bold leading-tight tracking-tight text-slate-900">
-            The spirit of <span className="text-primary">science</span> and technology
+            the spirit of <span className="text-primary">science</span> and technology
           </h1>
           
           <p className="text-xl text-slate-600 max-w-lg leading-relaxed">
-            PT Global Einstein crafts sophisticated environments that blend cutting-edge technology with timeless architectural principles.
+            EduCenter Building Office<br />
+            Kav. Commercial International School II No. 8<br />
+            BSD City, Tangerang, Banten 15331
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
@@ -67,7 +70,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Circular Image Container - Based on User Request */}
+        {/* Circular Image Container */}
         <div className="relative flex justify-center lg:justify-end">
           <div className="relative w-72 h-72 md:w-[540px] md:h-[540px] rounded-full border-[12px] md:border-[20px] border-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden bg-white animate-float z-10">
             {projectImg?.imageUrl && (
@@ -81,11 +84,7 @@ export function Hero() {
               />
             )}
           </div>
-          
-          {/* Subtle Glow behind the circle */}
           <div className="absolute inset-0 bg-primary/10 rounded-full blur-[100px] -z-10 scale-125" />
-          
-          {/* Floating Accents */}
           <div className="absolute -top-4 -right-4 w-24 h-24 bg-blue-500/10 rounded-full blur-xl animate-pulse" />
           <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-cyan-500/10 rounded-full blur-xl animate-pulse" style={{ animationDelay: '1s' }} />
         </div>
