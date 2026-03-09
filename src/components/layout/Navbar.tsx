@@ -26,7 +26,7 @@ const navItems = [
 ];
 
 export function Navbar() {
-  const [activeIndex, setActiveIndex] = useState(1); // Default active index based on snippet
+  const [activeIndex, setActiveIndex] = useState(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectorStyle, setSelectorStyle] = useState({});
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -65,11 +65,13 @@ export function Navbar() {
           <ul className="flex items-center m-0 p-0 list-none">
             {/* Animated Selector */}
             <div 
-              className="hori-selector absolute bg-white transition-all duration-500 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] mt-2 rounded-t-[15px]"
+              className="hori-selector absolute bg-white transition-all duration-500 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] mt-[10px] rounded-t-[15px]"
               style={selectorStyle}
             >
-              <div className="left absolute w-[25px] h-[25px] bg-white -left-[25px] bottom-2 before:content-[''] before:absolute before:w-[50px] before:h-[50px] before:rounded-full before:bg-primary before:bottom-0 before:-left-[25px]" />
-              <div className="right absolute w-[25px] h-[25px] bg-white -right-[25px] bottom-2 before:content-[''] before:absolute before:w-[50px] before:h-[50px] before:rounded-full before:bg-primary before:bottom-0 before:-right-[25px]" />
+              {/* Left Curve Mask */}
+              <div className="absolute w-[25px] h-[25px] bg-white -left-[25px] bottom-0 before:content-[''] before:absolute before:w-[50px] before:h-[50px] before:rounded-full before:bg-primary before:bottom-0 before:-left-[25px]" />
+              {/* Right Curve Mask */}
+              <div className="absolute w-[25px] h-[25px] bg-white -right-[25px] bottom-0 before:content-[''] before:absolute before:w-[50px] before:h-[50px] before:rounded-full before:bg-primary before:bottom-0 before:-right-[25px]" />
             </div>
 
             {navItems.map((item, idx) => (
@@ -83,7 +85,7 @@ export function Navbar() {
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
                     "flex items-center gap-2 px-5 py-5 text-[15px] transition-all duration-500 relative z-10",
-                    activeIndex === idx ? "text-primary" : "text-white/50 hover:text-white"
+                    activeIndex === idx ? "text-primary font-semibold" : "text-white/50 hover:text-white"
                   )}
                 >
                   <item.icon size={18} />
